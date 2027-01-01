@@ -15,6 +15,9 @@ on:
       payload:
         description: 'JSON 参数'
         required: false
+concurrency:
+  group: data-write
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -39,4 +42,12 @@ jobs:
           git config user.name "sync-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "sync [skip ci]" && git push)
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "sync [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main || true
+            if git push -q origin main; then echo "push ok"; exit 0; fi
+            sleep 4
+          done
+          echo "push failed after retries"
+          exit 1

@@ -7,6 +7,9 @@ on:
   repository_dispatch:
     types: [remind]
   workflow_dispatch: {}
+concurrency:
+  group: data-write
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -28,4 +31,12 @@ jobs:
           git config user.name "remind-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "state update [skip ci]" && git push)
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "state update [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main || true
+            if git push -q origin main; then echo "push ok"; exit 0; fi
+            sleep 4
+          done
+          echo "push failed after retries"
+          exit 1
