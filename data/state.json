@@ -1,6 +1,8 @@
 {
-  "lastRun": "2027-01-01 14:30",
-  "quota": {},
+  "quota": {
+    "oFmcSxoZbZwBEjfuA75KDMvDijCE": 2
+  },
   "sent": {},
+  "lastRun": "2027-01-01 14:30",
   "token": null
 }
