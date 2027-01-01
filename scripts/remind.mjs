@@ -104,8 +104,10 @@ try {
   console.log(`window=(${lastMin},${nowMin}] targets=${targets.length}`);
 
   for (const t of targets) {
-    const quota = st.quota[t.openid] || 0;
-    if (quota <= 0) { console.log(`skip ${t.openid.slice(0, 8)}… 授权次数为 0`); continue; }
+    // 不按本地 quota 拦截：以微信侧为准。用户手上有未消耗的授权就会成功；
+    // 没有授权会返回 43101（不消耗任何东西），下次到点再试即可。
+    // 这样小程序端无需把授权次数上报云端，真机/网络受限环境也能续授权。
+    const quotaBefore = typeof st.quota[t.openid] === 'number' ? st.quota[t.openid] : null;
     try {
       const token = await accessToken();
       const label = String(t.r.label || '考勤打卡提醒').slice(0, 20);
@@ -135,12 +137,10 @@ try {
       console.log(`send ${t.openid.slice(0, 8)}… ${t.r.time} ${t.r.label} -> ${JSON.stringify(j)}`);
       if (j.errcode === 0 || j.errcode === undefined) {
         st.sent[t.key] = 1;
-        st.quota[t.openid] = quota - 1;
-        changed = true;
+        if (quotaBefore !== null) { st.quota[t.openid] = Math.max(0, quotaBefore - 1); changed = true; }
       } else if (j.errcode === 43101) {
-        console.log('用户授权次数已用尽或已拒绝，次数清零');
-        st.quota[t.openid] = 0;
-        changed = true;
+        console.log('该用户当前没有可用授权（43101），本次未发；下次到点会再试');
+        if (st.quota[t.openid] !== 0) { st.quota[t.openid] = 0; changed = true; }
       }
     } catch (e) {
       console.log('send fail:', e.message);
