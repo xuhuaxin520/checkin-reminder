@@ -1,6 +1,17 @@
 {
   "templateId": "7NU_TW8sMV08_K3h8HPLjEvKauIqQfxiqEA50oVDXcg",
   "miniprogramState": "trial",
-  "dataKeys": { "date": "date2", "phrase": "phrase4", "day": "date5", "thing": "thing13" },
-  "users": []
+  "dataKeys": {
+    "date": "date2",
+    "phrase": "phrase4",
+    "day": "date5",
+    "thing": "thing13"
+  },
+  "users": [
+    {
+      "openid": "oFmcSxoZbZwBEjfuA75KDMvDijCE",
+      "name": "用户ijCE",
+      "reminders": []
+    }
+  ]
 }
