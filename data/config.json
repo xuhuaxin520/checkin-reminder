@@ -1,36 +1,51 @@
 {
-  "templateId": "7NU_TW8sMV08_K3h8HPLjEvKauIqQfxiqEA50oVDXcg",
-  "miniprogramState": "trial",
-  "dataKeys": {
-    "date": "date2",
-    "phrase": "phrase4",
-    "day": "date5",
-    "thing": "thing13"
-  },
-  "users": [
-    {
-      "openid": "oFmcSxoZbZwBEjfuA75KDMvDijCE",
-      "name": "用户ijCE",
-      "reminders": [
-        {
-          "id": "r1",
-          "time": "08:30",
-          "repeat": "workday",
-          "weekdays": [],
-          "yearly": "",
-          "label": "早上班打卡",
-          "enabled": true
-        },
-        {
-          "id": "r2",
-          "time": "18:00",
-          "repeat": "workday",
-          "weekdays": [],
-          "yearly": "",
-          "label": "晚下班打卡",
-          "enabled": true
-        }
-      ]
-    }
-  ]
+    "templateId":  "7NU_TW8sMV08_K3h8HPLjEvKauIqQfxiqEA50oVDXcg",
+    "miniprogramState":  "trial",
+    "dataKeys":  {
+                     "date":  "date2",
+                     "phrase":  "phrase4",
+                     "day":  "date5",
+                     "thing":  "thing13"
+                 },
+    "users":  [
+                  {
+                      "openid":  "oFmcSxoZbZwBEjfuA75KDMvDijCE",
+                      "name":  "用户ijCE",
+                      "reminders":  [
+                                        {
+                                            "id":  "r1",
+                                            "time":  "08:30",
+                                            "repeat":  "workday",
+                                            "weekdays":  [
+
+                                                         ],
+                                            "yearly":  "",
+                                            "label":  "早上班打卡",
+                                            "enabled":  true
+                                        },
+                                        {
+                                            "id":  "r2",
+                                            "time":  "18:00",
+                                            "repeat":  "workday",
+                                            "weekdays":  [
+
+                                                         ],
+                                            "yearly":  "",
+                                            "label":  "晚下班打卡",
+                                            "enabled":  true
+                                        },
+                                        {
+                                            "id":  "r1798785600000",
+                                            "time":  "14:40",
+                                            "repeat":  "daily",
+                                            "weekdays":  [
+
+                                                         ],
+                                            "yearly":  "01-15",
+                                            "label":  "14:40 提醒",
+                                            "enabled":  true
+                                        }
+                                    ]
+                  }
+              ]
 }
