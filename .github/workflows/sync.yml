@@ -1,8 +1,12 @@
 name: sync
 on:
+  # 小程序写入 data/requests/ 即触发（比 schedule 可靠，秒级响应）
+  push:
+    paths:
+      - 'data/requests/**'
+  # 兜底定时扫描（GitHub 对小于 5 分钟的 cron 会忽略，5 分钟为最小粒度）
   schedule:
-    # 每 2 分钟扫描 data/requests/ 请求文件（绑定/授权），处理完即删
-    - cron: '*/2 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -17,6 +21,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
