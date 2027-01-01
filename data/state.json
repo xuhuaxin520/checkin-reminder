@@ -1,8 +1,13 @@
 {
+  "lastRun": "2027-01-01 14:40",
   "quota": {
-    "oFmcSxoZbZwBEjfuA75KDMvDijCE": 4
+    "oFmcSxoZbZwBEjfuA75KDMvDijCE": 3
   },
-  "sent": {},
-  "lastRun": "2027-01-01 14:30",
-  "token": null
+  "sent": {
+    "2027-01-01|oFmcSxoZbZwBEjfuA75KDMvDijCE|r1798785600000": 1
+  },
+  "token": {
+    "value": "111_DYSCssJWJ0Zdxuy7pcAxc5GpvOvFzl2TiwRqpFQ-4dlqL0weVfNnj6V0Y2k7NzjnYMYds-SidyIoo24huRewi5EAFxQ3RDOqBR27wpy0tPOZT0LXh9TMm3GqmvoNGQdAJADWG",
+    "expire": 1798792544035
+  }
 }
