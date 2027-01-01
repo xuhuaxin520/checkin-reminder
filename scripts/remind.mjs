@@ -13,7 +13,7 @@ const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(dataD
 const write = (f, o) => fs.writeFileSync(path.join(dataDir, f), JSON.stringify(o, null, 2) + '\n');
 
 const cfg = Object.assign(
-  { templateId: '', miniprogramState: 'trial', dataKeys: { thing: 'thing1', time: 'time2' }, users: [] },
+  { templateId: '', miniprogramState: 'trial', dataKeys: { date: 'date2', phrase: 'phrase4', day: 'date5', thing: 'thing13' }, users: [] },
   read('config.json', {})
 );
 const st = Object.assign({ lastRun: '', quota: {}, sent: {}, token: null }, read('state.json', {}));
@@ -108,8 +108,11 @@ try {
     if (quota <= 0) { console.log(`skip ${t.openid.slice(0, 8)}… 授权次数为 0`); continue; }
     try {
       const token = await accessToken();
-      const label = String(t.r.label || '打卡提醒').slice(0, 20);
-      const timeVal = `${today.slice(0, 4)}年${parseInt(today.slice(5, 7), 10)}月${parseInt(today.slice(8, 10), 10)}日 ${t.r.time}`;
+      const label = String(t.r.label || '考勤打卡提醒').slice(0, 20);
+      // 打卡计划：phrase 类型要求 10 字以内纯汉字，按时段固定取值
+      const phraseVal = bj.getUTCHours() < 12 ? '早班打卡' : '晚班打卡';
+      const dateVal = `${today.slice(0, 4)}年${parseInt(today.slice(5, 7), 10)}月${parseInt(today.slice(8, 10), 10)}日 ${t.r.time}`;
+      const dayVal = `${today.slice(0, 4)}年${parseInt(today.slice(5, 7), 10)}月${parseInt(today.slice(8, 10), 10)}日`;
       const state = cfg.miniprogramState || 'trial';
       const body = {
         touser: t.openid,
@@ -118,8 +121,10 @@ try {
         miniprogram_state: state,
         miniprogramState: state,
         data: {
-          [cfg.dataKeys.thing]: { value: label },
-          [cfg.dataKeys.time]: { value: timeVal }
+          [cfg.dataKeys.date]: { value: dateVal },
+          [cfg.dataKeys.phrase]: { value: phraseVal },
+          [cfg.dataKeys.day]: { value: dayVal },
+          [cfg.dataKeys.thing]: { value: label }
         }
       };
       const res = await fetch(`https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=${token}`, {

@@ -1,13 +1,16 @@
 name: sync
 on:
+  schedule:
+    # 每 2 分钟扫描 data/requests/ 请求文件（绑定/授权），处理完即删
+    - cron: '*/2 * * * *'
   workflow_dispatch:
     inputs:
       action:
-        description: 'bind=绑定微信身份 | auth=增加授权次数'
-        required: true
+        description: '手动调试用；正常流程走请求文件'
+        required: false
       payload:
         description: 'JSON 参数'
-        required: true
+        required: false
 permissions:
   contents: write
 jobs:
