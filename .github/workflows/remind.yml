@@ -3,6 +3,9 @@ on:
   schedule:
     # 每 15 分钟一次，抵消 GitHub 定时任务延迟；脚本内有窗口判断与去重
     - cron: '0,15,30,45 * * * *'
+  # 外部定时器兜底（cron-job.org 等调用 dispatches，event_type=remind）
+  repository_dispatch:
+    types: [remind]
   workflow_dispatch: {}
 permissions:
   contents: write
