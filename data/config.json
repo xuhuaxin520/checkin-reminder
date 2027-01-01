@@ -28,7 +28,16 @@
           "weekdays": [],
           "yearly": "",
           "label": "晚下班打卡",
-          "enabled": false
+          "enabled": true
+        },
+        {
+          "id": "r1798784667925",
+          "time": "14:30",
+          "repeat": "daily",
+          "weekdays": [],
+          "yearly": "01-15",
+          "label": "打卡",
+          "enabled": true
         }
       ]
     }
