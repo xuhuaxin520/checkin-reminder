@@ -1,9 +1,7 @@
 name: remind
 on:
-  schedule:
-    # 每 15 分钟一次，抵消 GitHub 定时任务延迟；脚本内有窗口判断与去重
-    - cron: '0,15,30,45 * * * *'
-  # 外部定时器兜底（cron-job.org 等调用 dispatches，event_type=remind）
+  # 触发由外部免费定时器 cron-job.org 负责（工作日 7:00-20:45 每 15 分钟，周末每 30 分钟）
+  # GitHub 自带 schedule 在本仓库不生效，且会消耗免费 Actions 分钟额度，故不启用
   repository_dispatch:
     types: [remind]
   workflow_dispatch: {}

@@ -4,9 +4,6 @@ on:
   push:
     paths:
       - 'data/requests/**'
-  # 兜底定时扫描（GitHub 对小于 5 分钟的 cron 会忽略，5 分钟为最小粒度）
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       action:
