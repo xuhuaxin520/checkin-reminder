@@ -11,7 +11,26 @@
     {
       "openid": "oFmcSxoZbZwBEjfuA75KDMvDijCE",
       "name": "用户ijCE",
-      "reminders": []
+      "reminders": [
+        {
+          "id": "r1",
+          "time": "08:30",
+          "repeat": "workday",
+          "weekdays": [],
+          "yearly": "",
+          "label": "早上班打卡",
+          "enabled": true
+        },
+        {
+          "id": "r2",
+          "time": "18:00",
+          "repeat": "workday",
+          "weekdays": [],
+          "yearly": "",
+          "label": "晚下班打卡",
+          "enabled": false
+        }
+      ]
     }
   ]
 }
