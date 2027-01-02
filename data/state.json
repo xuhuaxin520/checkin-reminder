@@ -1,14 +1,15 @@
 {
-  "lastRun": "2027-01-02 14:31",
+  "lastRun": "2027-01-02 15:00",
   "quota": {
-    "oFmcSxoZbZwBEjfuA75KDMvDijCE": 3
+    "oFmcSxoZbZwBEjfuA75KDMvDijCE": 2
   },
   "sent": {
     "2027-01-01|oFmcSxoZbZwBEjfuA75KDMvDijCE|r1798785600000": 1,
-    "2027-01-01|oFmcSxoZbZwBEjfuA75KDMvDijCE|r2": 1
+    "2027-01-01|oFmcSxoZbZwBEjfuA75KDMvDijCE|r2": 1,
+    "2027-01-02|oFmcSxoZbZwBEjfuA75KDMvDijCE|r1798785600000": 1
   },
   "token": {
-    "value": "111_ggY5ucmgK6FZn0OsD1sZLPvRsDD6vQldDxyxhX_LS_udnaJV0GysNCAGJNN4LT-mKYRL1Zx6qeCRJikZ96_iP-Ea6AK5_H-mRAfOuR1tmeC1eT1-STEY3plzvMAGQIaAIAJTL",
-    "expire": 1798804555011
+    "value": "111_8zXLRWWlfvNoBSV2I9DdTk8e8gnxelO4HwsW1kb5DEmjj5cYuI0H5dc1LsslzP2klQfwIAthGFjrYUHax31eA206HWq8gP4J34sgt7KAIVMTpQ5maRIa8XA1EWoPHDhACAZRN",
+    "expire": 1798880152654
   }
 }
